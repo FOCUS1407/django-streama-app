@@ -1,0 +1,62 @@
+{% extends 'base.html' %}  
+
+{% block title %} Création de compte au streama_tv {% endblock %}
+
+{% block content %}
+
+<div class="container ">
+    <div class="col-md-12 mt-5">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-danger text-center"><strong>{{message}}</strong></div>
+        {% endfor%}
+        {% endif%}
+        
+        <form action="" method="POST" novalidate> {% csrf_token %}
+            <div class="card m-5 p-5">
+                <div class="card-header text-center"><i class="fas fa-user-lock"></i> Création de compte</div>
+                <div class="card-body">                  
+                {{form}} 
+                </div>
+                <div class="card-footer">
+                    <button type="se connecter" class="btn btn-primary btn-block " > Créer le compte</button>   
+                
+                </div>  
+                
+
+            </div>
+        </form>
+    </div>    
+</div>
+
+{% endblock %}
+
+{% block script %}
+<script>
+    $(document).ready(function(){
+    $('input').keyup(function(){
+        let textSaisi = $(this).val();
+
+        let attrName = $(this).attr('name');
+        let validatorElement =".div-error-"+attrName;
+        if(textSaisi == ""){
+            if(!$(this).hasClass('is-invalid')){
+                $(this).addClass('is-invalid');
+
+                $(validatorElement).show();
+            }
+        }else {
+            $(this).removeClass('is-invalid')
+
+            $(validatorElement).hide();
+        }
+    })
+
+})
+
+</script>
+
+{% endblock %}
+
+
+
