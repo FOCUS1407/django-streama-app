@@ -23,7 +23,7 @@ class Serie(models.Model):
     pass 
 class Episode(DateUtil):
     file = models.FieldField()
-    serie = models.ForeinKey
+    serie = models.ForeignKey(to=Serie, on _model.Cascade)
 
 
 class Film(DateUtil):
