@@ -1,34 +1,44 @@
 from django.db import models
 
+
 class DateUtil(models.Model):
-    created_at=models.DateTimeField(auto_now_add=True)
-    updated_at=models.DateTimeField(auto_now=True)
-    class Meta :
-        abstrat = True 
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        abstract = True
+
+
 class Description(models.Model):
-    title 
-    Description 
+    title = models.CharField(max_length=255, null=False)
+    desc = models.TextField()
+
+    class Meta:
+        abstract = True
 
 
-#class Video(models.Model):
-    #title=models.CharField(max_length=50)
-    #desc=models.TextField()
-    #
-    #created_at=models.DateTimeField(auto_now_add=True)
-    #updated_at=models.DateTimeField(auto_now=True)
+class Abonnement(DateUtil):
+    FORFAIT_PRIX = ((1, 30_000), (2, 35_000))
 
-    #def __str__(self):
-     #   return self.title
-class Serie(models.Model):
-    pass 
-class Episode(DateUtil):
-    file = models.FieldField()
-    serie = models.ForeignKey(to=Serie, on _model.Cascade)
+    period_debut = models.DateTimeField(null=False, blank=False)
+    type_forfait = models.IntegerField(choices=FORFAIT_PRIX, default=0)
+    is_active = models.BooleanField(default=False)
+
+    def period_fin(self):
+        # A faire
+        pass
 
 
-class Film(DateUtil):
-    pass 
+class Serie(DateUtil, Description):
+    name = models.CharField(max_length=255, null=True)
+    pass
 
 
+class Episode(DateUtil, Description):
+    file = models.FileField()
+    serie = models.ForeignKey(to=Serie, on_delete=models.CASCADE)
+    pass
 
-        
+
+class Film(DateUtil, Description):
+    pass
