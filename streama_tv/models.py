@@ -36,7 +36,10 @@ class Serie(DateUtil, Description):
 
 class Episode(DateUtil, Description):
     file = models.FileField()
-    serie = models.ForeignKey(to=Serie, on_delete=models.CASCADE)
+    serie = models.ForeignKey(
+        to=Serie,
+        on_delete=models.CASCADE,
+    )
     pass
 
 
