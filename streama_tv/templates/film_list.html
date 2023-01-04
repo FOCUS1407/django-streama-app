@@ -1,0 +1,27 @@
+
+<!-- TODO : ADD JS CONTROL -->
+<!-- TODO : ADD JS CONTROL -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>List de films</title>
+</head>
+<body>
+
+    <h1>Films list</h1>
+<ul>
+{% for item in object_list %}
+    <li>
+        <video autofocus autoplay title="{{ item.title  }}">
+            <source src="{{ item.file.url }}" type="video/mp4">
+        </video>
+        <a type="button" href="{% url 'film-detail' item.id %}"> Detail</a>
+    </li>
+{% empty %}
+    <li>No articles yet.</li>
+{% endfor %}
+</ul>
+
+</body>
+</html>
