@@ -10,6 +10,7 @@ class DateUtil(models.Model):
 
 
 class Description(models.Model):
+    image = models.ImageField(null=True)
     title = models.CharField(max_length=255, null=False)
     desc = models.TextField()
 
@@ -31,17 +32,18 @@ class Abonnement(DateUtil):
 
 class Serie(DateUtil, Description):
     name = models.CharField(max_length=255, null=True)
-    pass
 
 
 class Episode(DateUtil, Description):
-    file = models.FileField()
+    file = models.FileField(null=True)
     serie = models.ForeignKey(
         to=Serie,
         on_delete=models.CASCADE,
     )
-    pass
 
 
 class Film(DateUtil, Description):
-    pass
+    file = models.FileField(null=True)
+
+
+90269863
