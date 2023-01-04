@@ -30,7 +30,7 @@
     </style>   
     {% block content %}
     <div class="container ">
-        <div class="col-md-12 mt-5">
+        <div class="col-md-6 mt-5">
             {% if messages %}
             {% for message in messages %}
             <div class="alert alert-danger text-center"><strong>{{message}}</strong></div>
@@ -38,7 +38,7 @@
             {% endif%}
             
             <form action="" method="POST" novalidate> {% csrf_token %}
-                <div class="card m-5 p-5">
+                <div class="card m-2 p-5">
                     <div class="card-header text-center">S'identifier</div>
                     <div class="card-body">
                         <label for="id_username">Nom utilisateur</label>
@@ -49,7 +49,6 @@
                         {% endif %}
                         {{form.username}}
 
-
                         <label for="id_pwd">Mot de passe</label>
                         {% if form.pwd.errors %}
                         {% for error in form.pwd.errors %}
@@ -57,13 +56,13 @@
                         {% endfor %}
                         {% endif %}
                         {{form.pwd}}
+
                     </div>
                     <div class="card-footer">
                         <p><button type="se connecter" class="btn btn-primary"> Se connecter</button><a href="">Forget your password?</a></p>
 
                     <p class="mt-2">Vous n'avez pas de compte ? <a href="{% url 'register' %}">Créer le compte</a></p>                        
                     </div>  
-                    
 
                 </div>
             </form>

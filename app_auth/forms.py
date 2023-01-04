@@ -1,4 +1,5 @@
 from django import forms
+from django.forms.models import ModelForm
 
 class LoginForm(forms.Form):
     username = forms.CharField(label="Nom utilisateur",widget=forms.TextInput(attrs={'class':'form-control'}))
@@ -14,4 +15,7 @@ class AbonnerForm(forms.Form):
     prenom = forms.CharField(label="prénom",widget=forms.TextInput(attrs={'class':'form-control'}))
     nom = forms.CharField()
     numero = forms.CharField()
- 
+
+
+class FormAbonment(forms.ModelForm):
+    pass

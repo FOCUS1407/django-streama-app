@@ -4,11 +4,13 @@ from django.utils.text import slugify
 import random
 import string
 
+
 def get_random_string(length=5) -> str:
     # choose from all lowercase letter
     letters = string.ascii_lowercase
     result_str = ''.join(random.choice(letters) for i in range(length))
     return result_str
+
 
 class DateUtil(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
@@ -23,22 +25,19 @@ class Description(models.Model):
     title = models.CharField(max_length=255, null=False)
     desc = models.TextField()
 
-
-
     class Meta:
         abstract = True
 
 
+class Forfait(DateUtil):
+    type = models.CharField(max_length=255, null=True)
+    montant = models.DecimalField(decimal_places=4, max_digits=12)
+
+
 class Abonnement(DateUtil):
-    FORFAIT_PRIX = ((1, 30_000), (2, 35_000))
-
     period_debut = models.DateTimeField(null=False, blank=False)
-    type_forfait = models.IntegerField(choices=FORFAIT_PRIX, default=0)
+    forfait = models.ForeignKey(to=Forfait, null=True, on_delete=models.CASCADE)
     is_active = models.BooleanField(default=False)
-
-    def period_fin(self):
-        # A faire
-        pass
 
 
 class Serie(DateUtil, Description):
@@ -62,5 +61,5 @@ class Episode(DateUtil, Description):
 class Film(DateUtil, Description):
     file = models.FileField(null=True)
 
-
-90269863
+    def __str__(self):
+        return f'{self.title}'

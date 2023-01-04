@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth import authenticate
@@ -18,14 +19,14 @@ def login_streama_tv(request):
                 return redirect('home')  # redirection vers la page principal
             else:
                 messages.error(request, "Nom utilisateur ou mot de passe incorrecte")
-                return render(request, 'login.html', {'form': form})
+                return render(request, 'registration/login.html', {'form': form})
         else:
             for field in form.errors:
                 form[field].field.widget.attrs['class'] += ' is-invalid'
-            return render(request, 'login.html', {'form': form})
+            return render(request, 'registration/login.html', {'form': form})
     else:
         form = LoginForm()
-        return render(request, 'login.html', {'form': form})
+        return render(request, 'registration/login.html', {'form': form})
 
 
 # function de création de compte
@@ -50,6 +51,7 @@ def register(request):
 
 
 # function pour faire un abonnement
+@login_required
 def abnonner(request):
     if request.method == 'POST':
         form = AbonnerForm(request.POST)
