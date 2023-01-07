@@ -1,0 +1,7 @@
+{% load static %}
+  {#  Load film list  #}
+       {% for film in film_list %}
+         {{ film.title }}
+          {{ film.desc }}
+            {{ film.file.url }}
+        {% endfor %}

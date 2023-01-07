@@ -64,13 +64,13 @@ def abnonner(request):
                 return redirect("home")  # redirection vers la page home
             else:
                 messages.error(request, 'abonnement échouée')
-                return render(request, 'abonner.html', {'form': form})
+                return render(request, 'user_admin/abonner.html', {'form': form})
         else:
-            return render(request, 'abonner.html', {'form': form})
+            return render(request, 'user_admin/abonner.html', {'form': form})
 
     else:
         form = AbonnerForm()
-        return render(request, 'abonner.html', {'form': form})
+        return render(request, 'user_admin/abonner.html', {'form': form})
 
     # function pour se déconnecter
 

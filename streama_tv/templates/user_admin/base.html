@@ -1,13 +1,13 @@
-<!DOCTYPE html>
 {% load static %}
+<!DOCTYPE html>
+
 
 <html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{% block title %} My project {% endblock %}</title>
-
-   <h2 class="text-center">Bienvenue sur streama_tv</h2>
+  
 
     <!-- MDB icon -->
     <link rel="icon" href="img/mdb-favicon.ico" type="image/x-icon">
@@ -23,12 +23,15 @@
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-  
+
+    
     {% block content %}
     {% endblock  %}
 
+
+
     <!-- jQuery -->
-    <script type="text/javascript" src="{% static 'js/jquery.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/jquery.js' %}"></script>
     <!-- Bootstrap tooltips -->
     <script type="text/javascript" src="{% static 'js/popper.min.js' %}"></script>
     <!-- Bootstrap core JavaScript -->
@@ -39,11 +42,7 @@
     <script type="text/javascript"></script>
 
     {% block script %}
+
     {% endblock %}
 </body>
 </html>
-
-
-
-
-

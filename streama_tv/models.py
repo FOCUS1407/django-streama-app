@@ -1,9 +1,11 @@
 from django.db import models
+from django.utils.functional import cached_property
 from django.utils.text import slugify
 from django.contrib.auth.models import User
 
 import random
 import string
+from datetime import timedelta, datetime
 
 
 def get_random_string(length=5) -> str:
@@ -11,6 +13,11 @@ def get_random_string(length=5) -> str:
     letters = string.ascii_lowercase
     result_str = ''.join(random.choice(letters) for i in range(length))
     return result_str
+
+
+def add_int_to_date(value_date: datetime, value_int: int) -> datetime:
+    """ Return a date from added int """
+    return value_date + timedelta(days=value_int)
 
 
 class DateUtil(models.Model):
@@ -32,15 +39,23 @@ class Description(models.Model):
 
 
 class SubscriptionType(DateUtil):
-    type = models.CharField(max_length=255, null=True)
-    amount = models.DecimalField(decimal_places=4, max_digits=12)
+    type = models.CharField(max_length=255, null=True, verbose_name="type ")
+    amount = models.DecimalField(decimal_places=4, max_digits=12, verbose_name="montant")
+
+    class Meta:
+        verbose_name = "Type d'abonnement "
+
+    def __str__(self):
+        return f'{self.type} '
 
 
 class Subscription(DateUtil):
     """ Represent a subscription model. """
-    user = models.ForeignKey(to=User,on_delete=models.PROTECT,null=False)
+    DEFAULT_DURATION = 30
+
+    user = models.ForeignKey(to=User, on_delete=models.PROTECT, null=False)
     start_date = models.DateTimeField(null=False, blank=False)
-    end_date = models.DateTimeField(null=True, blank=False)
+    # end_date = models.DateTimeField(null=True, blank=False)
     cancelled_date = models.DateTimeField(null=True, blank=True)
     sub_type = models.ForeignKey(to=SubscriptionType, null=True, on_delete=models.CASCADE)
     is_cancelled = models.BooleanField(default=False)
@@ -49,12 +64,17 @@ class Subscription(DateUtil):
     class Meta:
         verbose_name = "Abonnment"
 
+    @property
+    def end_date(self):
+        """ Calculate the ending date. """
+        return add_int_to_date(value_date=self.start_date, value_int=self.DEFAULT_DURATION)
+
 
 class Serie(DateUtil, Description):
-    name = models.CharField(max_length=255, null=True, verbose_name="Nom")
+    attachments = models.ForeignKey(to="MediaAttachment", on_delete=models.SET_NULL, null=True)
 
     def __str__(self):
-        return f'{self.name} {self.title}'
+        return f' {self.title}'
 
     class Meta:
         verbose_name = "Serie"
@@ -62,6 +82,7 @@ class Serie(DateUtil, Description):
 
 
 class Episode(DateUtil):
+    season = models.IntegerField(default=1)
     image = models.ImageField(null=True, verbose_name="Image")
     title = models.CharField(max_length=255, null=False, verbose_name="Titre")
     desc = models.TextField(verbose_name="Description")
@@ -77,6 +98,7 @@ class Episode(DateUtil):
 
 class Film(DateUtil, Description):
     file = models.FileField(null=True)
+    attachments = models.ForeignKey(to="MediaAttachment", on_delete=models.SET_NULL, null=True)
 
     def __str__(self):
         return f'{self.title}'

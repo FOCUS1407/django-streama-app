@@ -5,11 +5,13 @@ from .models import (
     Film,
     Episode,
     MediaCategory,
-SubscriptionType,Subscription,
+    SubscriptionType, Subscription,
 )
 
 admin.site.site_header = 'STREAMA'
 admin.site.site_title = 'Administration streaming'
+
+
 # admin.site.index_title = 'Coffeehouse administration'
 # admin.empty_value_display = '**Empty**'
 
@@ -18,14 +20,13 @@ admin.site.site_title = 'Administration streaming'
 # admin.site.register(Episode)
 
 
-
 class EpisodeAdmin(admin.TabularInline):
     model = Episode
 
 
 @admin.register(Serie)
 class SerieAdmin(admin.ModelAdmin):
-    list_display = ("name", "title", "category")
+    list_display = ( "title", "category")
     inlines = [
         EpisodeAdmin,
     ]
@@ -42,17 +43,18 @@ class CategoryAdmin(admin.ModelAdmin):
 
     show_average_film.short_description = "Total Films"
 
+
 @admin.register(Film)
 class FilmAdmin(admin.ModelAdmin):
-    list_display = ('title','desc','category')
+    list_display = ('title', 'desc', 'category')
 
 
 @admin.register(SubscriptionType)
 class SubscritptionTypeInlineAdmin(admin.ModelAdmin):
-    fields = ("type","amount")
-
+    fields = ("type", "amount")
 
 
 @admin.register(Subscription)
 class SubscriptionAdmin(admin.ModelAdmin):
-    list_display = ("user","sub_type")
+    list_display = ("user", "sub_type","end_date")
+

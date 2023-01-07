@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>
+    {% block title %}
+
+    {% endblock %}
+
+    </title>
+{% block extra_styles %}
+    {% endblock %}
+    {% block extra_head %}{% endblock  %}
+      {% include 'frontend/base/base_css.html' %}
+</head>
+
+<body>
+{% block content %}{% endblock content %}
+</body>
+    {% include 'frontend/base/base_js.html' %}
+  {% block extra_js %}{% endblock %}
+</html>

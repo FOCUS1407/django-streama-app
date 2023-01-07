@@ -1,0 +1,8 @@
+{% load static %}
+
+  {#  Load serie list  #}
+       {% for item in serie_list %}
+         {{ item.title }}
+          {{ item.desc }}
+            {{ item.file.url }}
+        {% endfor %}
