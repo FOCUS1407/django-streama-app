@@ -27,6 +27,8 @@ class CheckUserSubMixin(UserPassesTestMixin):
 
 
 def home(request):
+    serie = Serie.objects.all().prefetch_related()
+    print(serie)
     return render(request, context={
         'film_list': Film.objects.all().prefetch_related(),
         'serie_list': Serie.objects.all().prefetch_related()

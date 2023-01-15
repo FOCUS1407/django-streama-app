@@ -1,7 +1,7 @@
 {% extends 'frontend/base/base.html' %}
 {% load static %}
 
-    {% block title %}  Strema | Acceuille {% endblock title %}
+    {% block title %}  Straema_tv | Acceuille {% endblock title %}
 
     {% block content %}
 
@@ -12,32 +12,39 @@
 
 
     <!-- video -->
+ 
       <div class="">
+        
          <section class="netflix-home-video">
             <div class="top"></div>
             <div class="bottom"></div>
-            <video src="{% static 'frontend/video/video.mp4' %}" autoplay muted loop></video>
+            <video src="{% static 'frontend/video/video.mp4' %}" autoplay muted loop></video> 
             <div class="content">
+               <!-- 
                 <section class="left">
-                    <img src="{% static "frontend/images/image2.webp" %}" alt="">
+                
+                  <img src="{% static 'frontend/images/image2.webp' %}" alt=""> 
+                
 
                     <div class="d-flex mt-2">
                       <button class="btn btn-light m-2" > <i class="bi bi-play-fill" style="color: black; padding: 0%;"></i> Play Now </button>
                       <button class="btn btn-secondary m-2"><i class="bi bi-info-circle" style=" padding: 0%;"></i> More Info</button>
                     </div>
+                     --> 
                 </section>
-
+                    
             </div>
           </section>
 
       </div>
+   
     <!-- video -->
 
       <!-- sliders -->
       <div class="slider-box">
         <div class="container-fluid slider">
           <section class="d-flex justify-content-between margin-right">
-            <p class="text-white"> <b>Trending</b> </p>
+            <p class="text-white" style="color: blanchedalmond;"> <b>Action</b> </p>
             <div class="">
               <button  type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active tab-change-btn" aria-current="true" aria-label="Slide 1"></button>
               <button class="tab-change-btn" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
@@ -61,13 +68,17 @@
                             <i class="bi bi-arrow-down-circle card-icon"></i>
                           </div>
                         </section>
+                        <!--
                         <section class="d-flex align-items-center justify-content-between" >
                            <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                              <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                           </section>
+                           
                           <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                          -->
                     </div>
+
                   </div>
                   <div class="card">
                     <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
@@ -86,11 +97,13 @@
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
+                        <!--
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                        -->
                   </div>
                   </div>
                   <div class="card">
-                    <img src="./images/trending/img3.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img3.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -101,12 +114,14 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                        -->
                   </div> <div class="card-body">
                         <section class="d-flex justify-content-between">
                           <div>
@@ -117,16 +132,18 @@
                             <i class="bi bi-arrow-down-circle card-icon"></i>
                           </div>
                         </section>
+                        <!--
                         <section class="d-flex align-items-center justify-content-between" >
                            <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                              <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                           </section>
                           <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                          -->
                     </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img4.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img4.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -137,16 +154,18 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                        -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img1.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img1.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -157,16 +176,18 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                        -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -177,12 +198,14 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                        -->
                   </div>
                   </div>
                 </section>
@@ -190,7 +213,7 @@
               <div class="carousel-item">
                 <section class="d-flex">
                   <div class="card">
-                    <img src="./images/trending/img1.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img1.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -201,16 +224,18 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                        -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -221,16 +246,18 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                        -->
                   </div>
                   </div>
                   <div class="card">
-                    <img src="./images/trending/img3.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img3.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -241,16 +268,18 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                        -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img4.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img4.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -261,16 +290,18 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img1.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img1.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -281,16 +312,18 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -301,12 +334,14 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                 </section>
@@ -314,7 +349,7 @@
               <div class="carousel-item">
                 <section class="d-flex" >
                   <div class="card" >
-                    <img src="./images/trending/img7.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img7.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -325,16 +360,18 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -345,16 +382,18 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img3.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img3.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -364,17 +403,18 @@
                         <div>
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
-                      </section>
+                      </section><!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img4.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img4.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -385,16 +425,18 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img1.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img1.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -405,16 +447,18 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -424,13 +468,14 @@
                         <div>
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
-                      </section>
+                      </section><!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                 </section>
@@ -461,7 +506,7 @@
               <div class="carousel-item active">
                 <section class="d-flex" >
                   <div class="card" >
-                    <img src="./images/trending/img6.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img6.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                         <section class="d-flex justify-content-between">
                           <div>
@@ -472,16 +517,18 @@
                             <i class="bi bi-arrow-down-circle card-icon"></i>
                           </div>
                         </section>
+                        <!--
                         <section class="d-flex align-items-center justify-content-between" >
                            <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                              <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                           </section>
                           <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                        -->
                     </div>
                   </div>
                   <div class="card">
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -492,16 +539,18 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card">
-                    <img src="./images/trending/img3.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img3.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -512,12 +561,14 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div> <div class="card-body">
                         <section class="d-flex justify-content-between">
                           <div>
@@ -528,16 +579,18 @@
                             <i class="bi bi-arrow-down-circle card-icon"></i>
                           </div>
                         </section>
+                        <!--
                         <section class="d-flex align-items-center justify-content-between" >
                            <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                              <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                           </section>
                           <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                        -->
                     </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img4.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img4.jpeg' " class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -548,16 +601,18 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img1.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img1.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -568,16 +623,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+                    
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -588,12 +646,15 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                 </section>
@@ -601,7 +662,7 @@
               <div class="carousel-item">
                 <section class="d-flex ">
                   <div class="card">
-                    <img src="./images/trending/img1.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img1.webp'%}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -612,16 +673,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -632,16 +696,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card">
-                    <img src="./images/trending/img3.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img3.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -652,16 +719,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img4.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img4.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -672,16 +742,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img1.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img1.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -691,6 +764,7 @@
                         <div>
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
+                      <!--
                       </section>
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
@@ -698,10 +772,11 @@
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -712,12 +787,14 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                 </section>
@@ -725,7 +802,7 @@
               <div class="carousel-item">
                 <section class="d-flex ">
                   <div class="card" >
-                    <img src="./images/trending/img7.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img7.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -736,16 +813,18 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -756,16 +835,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img3.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img3.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -776,16 +858,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img4.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img4.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -796,16 +881,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img1.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img1.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -816,16 +904,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -836,12 +927,15 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                 </section>
@@ -872,7 +966,7 @@
               <div class="carousel-item active">
                 <section class="d-flex " >
                   <div class="card" >
-                    <img src="./images/trending/img6.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img6.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                         <section class="d-flex justify-content-between">
                           <div>
@@ -883,16 +977,19 @@
                             <i class="bi bi-arrow-down-circle card-icon"></i>
                           </div>
                         </section>
+                      <!--
+
                         <section class="d-flex align-items-center justify-content-between" >
                            <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                              <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                           </section>
                           <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                        -->
                     </div>
                   </div>
                   <div class="card">
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -903,16 +1000,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card">
-                    <img src="./images/trending/img3.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img3.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -923,12 +1023,15 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div> <div class="card-body">
                         <section class="d-flex justify-content-between">
                           <div>
@@ -939,16 +1042,19 @@
                             <i class="bi bi-arrow-down-circle card-icon"></i>
                           </div>
                         </section>
+                      <!--
+
                         <section class="d-flex align-items-center justify-content-between" >
                            <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                              <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                           </section>
                           <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                        -->
                     </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img4.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img4.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -959,16 +1065,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img1.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img1.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -979,16 +1088,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -999,12 +1111,15 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                 </section>
@@ -1012,7 +1127,7 @@
               <div class="carousel-item">
                 <section class="d-flex">
                   <div class="card">
-                    <img src="./images/trending/img1.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img1.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -1023,16 +1138,20 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -1043,16 +1162,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card">
-                    <img src="./images/trending/img3.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img3.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -1063,16 +1185,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img4.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img4.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -1083,16 +1208,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img1.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img1.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -1103,16 +1231,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -1123,12 +1254,15 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                 </section>
@@ -1136,7 +1270,7 @@
               <div class="carousel-item">
                 <section class="d-flex ">
                   <div class="card" >
-                    <img src="./images/trending/img7.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img7.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -1147,16 +1281,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -1167,16 +1304,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img3.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img3.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -1187,16 +1327,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img4.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img4.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -1207,16 +1350,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img1.webp" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img1.webp' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -1227,16 +1373,19 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                   <div class="card" >
-                    <img src="./images/trending/img2.jpeg" class="card-img-top" alt="...">
+                    <img src="{% static 'frontend/images/trending/img2.jpeg' %}" class="card-img-top" alt="...">
                     <div class="card-body">
                       <section class="d-flex justify-content-between">
                         <div>
@@ -1247,12 +1396,15 @@
                           <i class="bi bi-arrow-down-circle card-icon"></i>
                         </div>
                       </section>
+                      <!--
+
                       <section class="d-flex align-items-center justify-content-between" >
                          <p class="netflix-card-text m-0" style="color: rgb(0, 186, 0);">97% match</p>
                            <span class="m-2 netflix-card-text text-white">Limited Series</span> <span class="border netflix-card-text p-1 text-white">HD</span>
 
                         </section>
                         <span class="netflix-card-text text-white">Provocative • Psychological • Thriller</span>
+                      -->
                   </div>
                   </div>
                 </section>
