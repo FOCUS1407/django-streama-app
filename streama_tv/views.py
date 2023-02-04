@@ -1,11 +1,14 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.views.generic.detail import DetailView
 from django.views.generic.list import ListView
+from django.urls import reverse
+from django.conf import settings
 from django.views.generic.edit import CreateView, UpdateView
 from django.contrib.auth.decorators import user_passes_test
 from django.contrib.auth.mixins import UserPassesTestMixin
 from .models import (Serie, Episode, Film, )
+from .models import Subscription
 
 
 def check_user_sub_active(user):
@@ -15,14 +18,12 @@ def check_user_sub_active(user):
 
 
 class CheckUserSubMixin(UserPassesTestMixin):
-
-    def get_redirect_field_name(self):
-        return '/auth/abonner/'
-
+   # raise_exception = False
+   # print(reverse("abonner"))
+    login_url = "/auth/abonner/"
     def test_func(self):
-        from .models import Subscription
-        _user = self.request.user
-        return Subscription.objects.get(user=_user, is_active=True)
+        return Subscription.objects.filter(user=self.request.user, is_active=True).exists()
+
 
 
 def home(request):
@@ -34,8 +35,7 @@ def home(request):
     }, template_name="frontend/index.html")
 
 
-class FilmListView(LoginRequiredMixin, CheckUserSubMixin, ListView):
-
+class FilmListView(CheckUserSubMixin, ListView):
     model = Film
     queryset = Film.objects.all()
     template_name = "frontend/film_list.html"
