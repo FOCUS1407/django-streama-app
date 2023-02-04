@@ -26,6 +26,7 @@ urlpatterns = [
     path('',home,name="home"),
     path('auth/',include("app_auth.urls")),
     #path('message-sms',sms,name="sms"),
+                  path("__reload__/", include("django_browser_reload.urls")),
  
 
 ]+static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)
