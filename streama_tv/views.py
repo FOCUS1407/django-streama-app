@@ -25,7 +25,6 @@ class CheckUserSubMixin(UserPassesTestMixin):
         return Subscription.objects.get(user=_user, is_active=True)
 
 
-
 def home(request):
     serie = Serie.objects.all().prefetch_related()
     print(serie)
@@ -35,8 +34,8 @@ def home(request):
     }, template_name="frontend/index.html")
 
 
+class FilmListView(LoginRequiredMixin, CheckUserSubMixin, ListView):
 
-class FilmListView(LoginRequiredMixin,CheckUserSubMixin, ListView):
     model = Film
     queryset = Film.objects.all()
     template_name = "frontend/film_list.html"
