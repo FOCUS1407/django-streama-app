@@ -33,6 +33,7 @@ class Description(models.Model):
     title = models.CharField(max_length=255, null=False, verbose_name="Titre")
     desc = models.TextField(verbose_name="Description")
     category = models.ForeignKey('MediaCategory', on_delete=models.SET_NULL, null=True)
+    attachments = models.ForeignKey(to="MediaAttachment", on_delete=models.SET_NULL, null=True,blank=False)
 
     class Meta:
         abstract = True
@@ -71,7 +72,7 @@ class Subscription(DateUtil):
 
 
 class Serie(DateUtil, Description):
-    attachments = models.ForeignKey(to="MediaAttachment", on_delete=models.SET_NULL, null=True)
+
 
     def __str__(self):
         return f' {self.title}'
@@ -98,7 +99,6 @@ class Episode(DateUtil):
 
 class Film(DateUtil, Description):
     file = models.FileField(null=True)
-    attachments = models.ForeignKey(to="MediaAttachment", on_delete=models.SET_NULL, null=True)
 
     def __str__(self):
         return f'{self.title}'
@@ -108,14 +108,18 @@ class MiscImage(DateUtil):
     image = models.ImageField()
 
 
+
 class MediaAttachment(DateUtil):
     primary_image = models.ImageField(null=True)
-    preview_video = models.FileField(null=True)
-    other_images = models.ManyToManyField(to=MiscImage())
+    preview_video = models.FileField(null=True,blank=True)
+    #other_images = models.ManyToManyField(to=MiscImage(),blank=True)
 
     class Meta:
         verbose_name = " Fichiers attachés"
 
+    def __str__(self):
+        if self.primary_image !=  None:
+            return self.primary_image.name
 
 class MediaCategory(DateUtil):
     name = models.CharField(max_length=255, null=True, verbose_name="Nom catégorie")

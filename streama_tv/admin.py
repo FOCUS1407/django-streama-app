@@ -6,6 +6,7 @@ from .models import (
     Episode,
     MediaCategory,
     SubscriptionType, Subscription,
+    MediaAttachment
 )
 
 admin.site.site_header = 'STREAMA'
@@ -19,7 +20,7 @@ admin.site.site_title = 'Administration streaming'
 
 # admin.site.register(Episode)
 
-
+admin.site.register(MediaAttachment)
 class EpisodeAdmin(admin.TabularInline):
     model = Episode
 
@@ -46,7 +47,7 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Film)
 class FilmAdmin(admin.ModelAdmin):
-    list_display = ('title', 'desc', 'category')
+    list_display = ('title', 'desc', 'category','attachments')
 
 
 @admin.register(SubscriptionType)
