@@ -1,0 +1,5 @@
+1- Renommer homeen acceuille.
+2- Mettre le lien pour rediriger vers films.
+3- Mettre le lien pour rediriger vers serie.
+4- Mettre en place footer de home.
+5- Mettre le logos de streamer sur home.
