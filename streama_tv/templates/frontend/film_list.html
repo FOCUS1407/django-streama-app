@@ -17,6 +17,7 @@
             <source src="{{ item.file.url }}" type="video/mp4">
         </video>
         <a type="button" href="{% url 'film-detail' item.id %}"> Detail</a>
+        <img  alt="" src="{{ item.attachments.primary_image.url }}">
     </li>
 {% empty %}
     <li>No articles yet.</li>
