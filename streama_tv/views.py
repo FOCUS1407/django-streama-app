@@ -18,24 +18,22 @@ def check_user_sub_active(user):
 
 
 class CheckUserSubMixin(UserPassesTestMixin):
-   # raise_exception = False
-   # print(reverse("abonner"))
+    # raise_exception = False
+    # print(reverse("abonner"))
     login_url = "/auth/abonner/"
+
     def test_func(self):
         return Subscription.objects.filter(user=self.request.user, is_active=True).exists()
 
 
-
 def home(request):
-    serie = Serie.objects.all().prefetch_related()
-    print(serie)
     return render(request, context={
         'film_list': Film.objects.all().prefetch_related(),
         'serie_list': Serie.objects.all().prefetch_related()
     }, template_name="frontend/index.html")
 
 
-class FilmListView(CheckUserSubMixin, ListView):
+class FilmListView(ListView):
     model = Film
     queryset = Film.objects.all()
     template_name = "frontend/film_list.html"

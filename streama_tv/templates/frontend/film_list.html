@@ -13,7 +13,7 @@
 <ul>
 {% for item in object_list %}
     <li>
-        <video autofocus autoplay title="{{ item.title  }}">
+        <video autofocus controls  title="{{ item.title  }}">
             <source src="{{ item.file.url }}" type="video/mp4">
         </video>
         <a type="button" href="{% url 'film-detail' item.id %}"> Detail</a>
