@@ -6,6 +6,7 @@ from django.core.handlers.wsgi import WSGIRequest
 from django.http import JsonResponse, Http404, HttpResponse, HttpRequest
 from django.shortcuts import render
 from django.utils.datetime_safe import datetime
+from django.views.generic import TemplateView
 from django.views.generic.detail import DetailView
 from django.views.generic.list import ListView
 
@@ -17,6 +18,14 @@ def check_user_sub_active(user):
     from .models import Subscription
     return Subscription.objects.get(user=user, is_active=True)
 
+
+class UserBackofficeView(TemplateView):
+    """
+    return user backoffice 
+    """
+    template_name="user_backoffice/index.html"
+
+  
 @login_required
 def add_to_watchlist(request,user,film=None,serie=None):
     """ Add serie and  to watch list. """
