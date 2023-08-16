@@ -20,5 +20,5 @@ def main():
 
 if __name__ == '__main__':
     # todo: change the main
-    #main()
+    main()
     pass
