@@ -1,11 +1,16 @@
 from django import views
 from django.urls import path
-from .views import (FilmListView,FilmView,home)
+from .views import (FilmListView, FilmView, home, add_to_watchlist, get_user_watchlist, SerieListView,
+                    get_series_episodes)
 
 urlpatterns = [
     path("",home,name="home"),
     # Film views
     path("films/", FilmListView.as_view(), name='film-list'),
+    path('series/',SerieListView.as_view(),name='serie-list'),
     path("films/<int:pk>/", FilmView.as_view(), name='film-detail'),
+    path("watchlist/<int:user>",get_user_watchlist,name="watchlist"),
+    path("watchlist/",add_to_watchlist,name="add_to_watchlist"),
+    path("series/<int:serie_id>/",get_series_episodes,name="serie_epiosdes")
 
 ]

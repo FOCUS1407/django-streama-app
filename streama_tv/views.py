@@ -1,14 +1,15 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import render, redirect
+import json
+
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import UserPassesTestMixin
+from django.core.handlers.wsgi import WSGIRequest
+from django.http import JsonResponse, Http404, HttpResponse, HttpRequest
+from django.shortcuts import render
+from django.utils.datetime_safe import datetime
 from django.views.generic.detail import DetailView
 from django.views.generic.list import ListView
-from django.urls import reverse
-from django.conf import settings
-from django.views.generic.edit import CreateView, UpdateView
-from django.contrib.auth.decorators import user_passes_test
-from django.contrib.auth.mixins import UserPassesTestMixin
-from .models import (Serie, Episode, Film, )
-from .models import Subscription
+
+from .models import (CancelledSubscription, Serie, Film, FilmWatchList, SerieWatchList, WatchList, Subscription, BackgroundVideo, )
 
 
 def check_user_sub_active(user):
@@ -16,6 +17,76 @@ def check_user_sub_active(user):
     from .models import Subscription
     return Subscription.objects.get(user=user, is_active=True)
 
+@login_required
+def add_to_watchlist(request,user,film=None,serie=None):
+    """ Add serie and  to watch list. """
+    if request.method == "POST":
+        user = request.user
+        film = request.POST.get("film") or  None
+        serie = request.POST.get("serie") or None
+        if user is not None:
+            # add film to watch list
+            if film is not None:
+                add_to = FilmWatchList(user=user, film=film, )
+                add_to.save()
+                add_to.watchlist_set.add(add_to).save()
+            # add serie to watchlist
+            if serie is not None:
+                add_to_serie = SerieWatchList(user=user, serie=serie)
+                add_to_serie.save()
+                add_to_serie.watchlist_set.add(add_to_serie).save()
+
+@login_required
+def get_user_watchlist(request,user):
+    """ Return user watchlist. """
+    watchList = WatchList.objects.filter(user=user)
+    return render(request,"frontend/watchlist.html",
+                  {"watchlist":watchList})
+
+def search(request,query):
+    """ Perform search"""
+    pass
+
+@login_required
+def get_user_subscriptions(request,user):
+    """ Return used subscriptions"""
+    data = Subscription.objects.filter(user=user).reverse()
+    return JsonResponse(data=json.dumps(data))
+
+@login_required
+def cancel_subscription(request,subscription_id):
+    """ Cancel a subscription"""
+    is_cancelled = False
+    if subscription_id is not None:
+        try:
+            to_cancel = Subscription.objects.get(
+                id=subscription_id
+            )
+            to_cancel.is_cancelled= True
+            to_cancel.cancelled_date = datetime.now()
+            to_cancel.is_active=True
+            to_cancel.save()
+            # todo : add subscription to the model
+        except Subscription.DoesNotExist:
+            pass
+        #TODO : IMP CANCEL SUBCRIPTION TEMP
+        return render(request,"frontend/cancel_sub.html")
+
+@login_required
+def list_user_cancelled_sub(request):
+    """ return the list of the subs cancel by the user"""
+    return render(request,"frontend/sub_can_list.html",{
+        'cl_list':CancelledSubscription.objects.filter(user=request.user,
+                                                       is_approved=True)
+    })
+
+def list_all_sub(request):
+    """
+    return all the subs by the users.
+    """
+    return render(request,"frontend/list_sub.html",{
+        'sub_list':Subscription.objects.filter(user=request.user)
+    })
 
 class CheckUserSubMixin(UserPassesTestMixin):
     # raise_exception = False
@@ -29,7 +100,8 @@ class CheckUserSubMixin(UserPassesTestMixin):
 def home(request):
     return render(request, context={
         'film_list': Film.objects.all().prefetch_related(),
-        'serie_list': Serie.objects.all().prefetch_related()
+        'serie_list': Serie.objects.all().prefetch_related(),
+        'bg_video':BackgroundVideo.objects.all().last()
     }, template_name="frontend/index.html")
 
 
@@ -40,20 +112,17 @@ class FilmListView(ListView):
 
 
 class FilmView(DetailView):
+    """ Return the detail of films"""
     model = Film
     template_name = "frontend/film_detail.html"
 
 
-class SerieListView():
-    "Retourne la list de tout les serie."
-    pass
+class SerieListView(ListView):
+    model = Serie
+    template_name = "frontend/serie_list.html"
 
 
-class SerieEpisodeView():
-    """ Retourn un episode de serie. """
-    pass
-
-
-class SerieEpisodeListView():
-    """ Retourn la list des épisodes de la serie."""
-    pass
+def get_series_episodes(request,serie_id):
+    if request.method == "GET":
+        print(request.content_params.get("name"))
+        return HttpResponse('Hola')

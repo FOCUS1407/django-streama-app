@@ -1,0 +1,6 @@
+{% load static %}
+{% if not bg_video %}
+    <video src="{% static 'frontend/video/video.mp4' %}" autoplay muted loop></video>
+{% else %}
+    <video src="{{ bg_video.video.url }}" autoplay muted loop></video>
+{% endif %}

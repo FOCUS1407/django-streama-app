@@ -1,7 +1,12 @@
+
+
+from django.conf import settings
 from django.db import models
 from django.utils.functional import cached_property
 from django.utils.text import slugify
+from django.views.decorators import common
 from django.contrib.auth.models import User
+from django.utils.translation import gettext_lazy as _
 
 import random
 import string
@@ -33,7 +38,7 @@ class Description(models.Model):
     title = models.CharField(max_length=255, null=False, verbose_name="Titre")
     desc = models.TextField(verbose_name="Description")
     category = models.ForeignKey('MediaCategory', on_delete=models.SET_NULL, null=True)
-    attachments = models.ForeignKey(to="MediaAttachment", on_delete=models.SET_NULL, null=True,blank=False)
+    attachments = models.ForeignKey(to="MediaAttachment", on_delete=models.SET_NULL, null=True, blank=False)
 
     class Meta:
         abstract = True
@@ -56,8 +61,6 @@ class Subscription(DateUtil):
 
     user = models.ForeignKey(to=User, on_delete=models.PROTECT, null=False)
     start_date = models.DateTimeField(null=False, blank=False)
-    # end_date = models.DateTimeField(null=True, blank=False)
-    cancelled_date = models.DateTimeField(null=True, blank=True)
     sub_type = models.ForeignKey(to=SubscriptionType, null=True, on_delete=models.CASCADE)
     is_cancelled = models.BooleanField(default=False)
     is_active = models.BooleanField(default=False)
@@ -70,9 +73,22 @@ class Subscription(DateUtil):
         """ Calculate the ending date. """
         return add_int_to_date(value_date=self.start_date, value_int=self.DEFAULT_DURATION)
 
+class CancelledSubscription(models.Model):
+    user = user = models.ForeignKey(to=User, on_delete=models.PROTECT, null=False)
+    target_sub = models.ForeignKey(to=Subscription),
+    reason = models.CharField()
+    is_approved = models.BooleanField(default=False)
+    
+    class Meta:
+        verbose_name = _("CancelledSubscription")
+        verbose_name_plural = _("CancelledSubscriptions")
+
+    def __str__(self):
+        return self.name
+
+
 
 class Serie(DateUtil, Description):
-
 
     def __str__(self):
         return f' {self.title}'
@@ -108,18 +124,19 @@ class MiscImage(DateUtil):
     image = models.ImageField()
 
 
-
 class MediaAttachment(DateUtil):
     primary_image = models.ImageField(null=True)
-    preview_video = models.FileField(null=True,blank=True)
-    #other_images = models.ManyToManyField(to=MiscImage(),blank=True)
+    preview_video = models.FileField(null=True, blank=True)
+
+    # other_images = models.ManyToManyField(to=MiscImage(),blank=True)
 
     class Meta:
         verbose_name = " Fichiers attachés"
 
     def __str__(self):
-        if self.primary_image !=  None:
+        if self.primary_image != None:
             return self.primary_image.name
+
 
 class MediaCategory(DateUtil):
     name = models.CharField(max_length=255, null=True, verbose_name="Nom catégorie")
@@ -130,3 +147,67 @@ class MediaCategory(DateUtil):
     class Meta:
         verbose_name = "Categorie"
         verbose_name_plural = "Categories"
+
+
+class WatchList(DateUtil):
+    """ User watchlist."""
+    user = models.ForeignKey(to=settings.AUTH_USER_MODEL,
+                             on_delete=models.CASCADE)
+    films = models.ForeignKey(to="FilmWatchList",
+                              on_delete=models.CASCADE,
+                              related_name="films_list",
+                              null=True,
+                              blank=True)
+    series = models.ForeignKey(to="SerieWatchList",
+                               on_delete=models.CASCADE,
+                               related_name="serie_list",
+                               null=True,
+                               blank=True
+                               )
+    pass
+
+
+class FilmWatchList(DateUtil):
+    """ Film watch list."""
+    user = models.ForeignKey(to=settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    items = models.ForeignKey(to=Film, on_delete=models.CASCADE)
+
+
+class SerieWatchList(DateUtil):
+    """ Series watch list."""
+    user = models.ForeignKey(to=settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    items = models.ForeignKey(to=Serie, on_delete=models.CASCADE)
+
+    class Meta:
+        verbose_name = "Watchlist"
+        verbose_name_plural = "Watchlists"
+
+
+class BackgroundVideo(DateUtil):
+    """  Allow adding background video to template. """
+    video = models.FileField(upload_to="background_video/")
+
+class NotificationTopic(object):
+    """
+    Represent notification topics.
+    """
+    name=models.CharField(max_length=50,null=True)
+    description = models.TextField(null=True,blank=True)
+
+class Notification(DateUtil):
+    """ Notifications"""
+    NOTIF_LEVEL=(
+        (0,"INFORMATION"),
+        (1,"ALERT"),
+        (2,"URGENCY")
+    )
+    is_broadcasting = models.BooleanField(default=False)
+    user = models.ForeignKey(to=settings.AUTH_USER_MODEL,
+                             on_delete=models.CASCADE,
+                             null=True,
+                             blank=True)
+    level = models.IntegerField(choices=NOTIF_LEVEL,default=0)
+    topic = models.OneToOneField(to='NotifcationTopic',on_delete=models.CASCADE,
+                                 null=True)
+    object = models.TextField(max_length=225,null=True,blank=True)
+    message = models.TextField()

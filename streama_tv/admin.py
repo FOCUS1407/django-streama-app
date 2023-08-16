@@ -6,7 +6,7 @@ from .models import (
     Episode,
     MediaCategory,
     SubscriptionType, Subscription,
-    MediaAttachment
+    MediaAttachment, BackgroundVideo, SerieWatchList, WatchList, FilmWatchList
 )
 
 admin.site.site_header = 'STREAMA'
@@ -21,6 +21,12 @@ admin.site.site_title = 'Administration streaming'
 # admin.site.register(Episode)
 
 admin.site.register(MediaAttachment)
+admin.site.register(BackgroundVideo)
+admin.site.register(FilmWatchList)
+admin.site.register(SerieWatchList)
+admin.site.register(WatchList)
+
+
 class EpisodeAdmin(admin.TabularInline):
     model = Episode
 
