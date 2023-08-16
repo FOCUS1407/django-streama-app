@@ -1,0 +1,53 @@
+{% extends 'user_backoffice/base/base.html' %}
+{% load static %}
+{% load cache %}
+
+
+{% block title %}
+ Backoffice utilisateur
+{% endblock title %}
+
+{% block content %}
+
+<!-- body start -->
+<body class="" data-layout-color="light" data-layout-mode="default" data-layout-size="fluid" data-topbar-color="light" data-leftbar-position="fixed" data-leftbar-color="light" data-leftbar-size="default" data-sidebar-user="true">
+
+    <!-- Begin page -->
+    <div id="wrapper">
+
+
+        <!-- Topbar Start -->
+        {% include 'user_backoffice/navbar.html' %}
+        <!-- end Topbar -->
+
+        <!-- ========== Left Sidebar Start ========== -->
+        {% include 'user_backoffice/sidebar.html' %}
+        <!-- Left Sidebar End -->
+
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+     
+        {% block main_content %}
+        
+        {% endblock main_content %}
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
+
+
+    </div>
+    <!-- END wrapper -->
+
+    <!-- Right Sidebar -->
+    {% include 'user_backoffice/right_sidebar.html' %}
+    <!-- /Right-bar -->
+
+    <!-- Right bar overlay-->
+    <div class="rightbar-overlay"></div>
+
+
+    
+
+</body>
+{% endblock content %}
