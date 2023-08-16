@@ -73,10 +73,10 @@ class Subscription(DateUtil):
         """ Calculate the ending date. """
         return add_int_to_date(value_date=self.start_date, value_int=self.DEFAULT_DURATION)
 
-class CancelledSubscription(models.Model):
+class CancelledSubscription(DateUtil):
     user = user = models.ForeignKey(to=User, on_delete=models.PROTECT, null=False)
-    target_sub = models.ForeignKey(to=Subscription),
-    reason = models.CharField()
+    target_sub = models.ForeignKey(to=Subscription,on_delete=models.CASCADE),
+    reason = models.CharField(max_length=255,null=False,blank=False)
     is_approved = models.BooleanField(default=False)
     
     class Meta:
@@ -84,7 +84,7 @@ class CancelledSubscription(models.Model):
         verbose_name_plural = _("CancelledSubscriptions")
 
     def __str__(self):
-        return self.name
+        return f' {self.reason} '
 
 
 
@@ -187,7 +187,7 @@ class BackgroundVideo(DateUtil):
     """  Allow adding background video to template. """
     video = models.FileField(upload_to="background_video/")
 
-class NotificationTopic(object):
+class NotificationTopic(DateUtil):
     """
     Represent notification topics.
     """
@@ -207,7 +207,7 @@ class Notification(DateUtil):
                              null=True,
                              blank=True)
     level = models.IntegerField(choices=NOTIF_LEVEL,default=0)
-    topic = models.OneToOneField(to='NotifcationTopic',on_delete=models.CASCADE,
+    topic = models.OneToOneField(NotificationTopic,on_delete=models.CASCADE,
                                  null=True)
     object = models.TextField(max_length=225,null=True,blank=True)
     message = models.TextField()
