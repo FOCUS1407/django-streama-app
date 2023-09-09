@@ -115,6 +115,7 @@ def home(request):
 
 
 class FilmListView(ListView):
+    paginate_by = 4
     model = Film
     queryset = Film.objects.all()
     template_name = "frontend/films/list.html"

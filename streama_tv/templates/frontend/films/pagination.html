@@ -1,0 +1,50 @@
+{% comment "" %}
+    {% if is_paginated %}
+  <nav aria-label="Page navigation conatiner"></nav>
+  <ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}
+    <li><a href="?page={{ page_obj.previous_page_number }}"
+ class="page-link">&laquo; PREV </a></li>
+    {% endif %}    {% if page_obj.has_next %}
+    <li><a href="?page={{ page_obj.next_page_number }}"
+ class="page-link"> NEXT &raquo;</a></li>
+    {% endif %}
+  </ul>
+  </nav></div>
+{% endif %}
+{% endcomment %}
+{% load static %}
+
+<div class="col-12">
+    <div class="pagination-wrap mt-30">
+        <nav>
+            <ul>
+        <!-- previous page-->
+            {% if page_obj.has_previous %}
+            <li>
+                <a href="?page=1">&laquo; Prémier page</a>
+            </li>
+            <li>
+                <a href="?page={{ page_obj.previous_page_number }}">Précédent</a>
+            </li>
+        {% endif %}
+        <!--current page -->
+        <span class="current">
+            <li class="active">
+                <a href="#">Page {{ page_obj.number }} sur  {{ page_obj.paginator.num_pages }}</a>
+            </li>
+        </span>
+
+        <!-- next page -->
+        {% if page_obj.has_next %}
+        <li>
+            <a href="?page={{ page_obj.next_page_number }}">Suivant</a>
+        </li>
+        <li>
+            <a href="?page={{ page_obj.paginator.num_pages }}">Dernier&raquo;</a>
+        </li>
+        {% endif %}
+    </ul>
+        </nav>
+    </div>
+</div>
