@@ -117,7 +117,7 @@ def home(request):
 class FilmListView(ListView):
     model = Film
     queryset = Film.objects.all()
-    template_name = "frontend/film_list.html"
+    template_name = "frontend/films/list.html"
 
 
 class FilmView(DetailView):
