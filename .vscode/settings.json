@@ -1,6 +1,6 @@
 {
     "files.autoSave": "afterDelay",
-    "editor.fontSize": 18,
+    "editor.fontSize": 16,
      "editor.lineNumbers": "on"
     
 }
