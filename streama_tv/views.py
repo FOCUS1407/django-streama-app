@@ -25,6 +25,11 @@ class UserBackofficeView(TemplateView):
     """
     template_name="user_backoffice/index.html"
 
+class AdminBackofficeView(TemplateView):
+    """
+    return admin backoffice 
+    """
+    template_name="admin_backoffice/index.html"
   
 @login_required
 def add_to_watchlist(request,user,film=None,serie=None):
@@ -124,13 +129,18 @@ class FilmListView(ListView):
 class FilmView(DetailView):
     """ Return the detail of films"""
     model = Film
-    template_name = "frontend/film_detail.html"
+    template_name = "frontend/films/detail.html"
 
 
 class SerieListView(ListView):
     model = Serie
-    template_name = "frontend/serie_list.html"
+    template_name = "frontend/series/list.html"
 
+#class SerieListView(DetailView):
+ #   paginae_by = 4
+  #  model = Serie
+   # queryset = Serie.objects.all()
+    #template_name = "frontend/series/detail.html"
 
 def get_series_episodes(request,serie_id):
     if request.method == "GET":

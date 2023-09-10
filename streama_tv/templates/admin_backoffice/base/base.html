@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="A fully featured admin theme which can be used to build CRM, CMS, etc." name="description">
+    <meta content="Coderthemes" name="author">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"
+     <!-- Added htmx to the template. -->
+      <script src="https://unpkg.com/htmx.org@1.8.5"></script>
+    <title>
+      Dashboard |
+    {% block title %}
+      <!-- Put the appropriate title -->
+      Administrateur 
+    {% endblock %}
+
+    </title>
+{% block extra_styles %}
+    {% endblock %}
+    {% block extra_head %}{% endblock  %}
+  {% include 'admin_backoffice/base/base_css.html' %}
+</head>
+
+
+{% block content %}
+
+{% endblock content %}
+    {% include 'admin_backoffice/base/base_js.html' %}
+  {% block extra_js %}{% endblock %}
+</html>
