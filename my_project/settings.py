@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-#l-2%y+1&c+t5xm-ym8-gg@uwm3=k2105idot(hmub$jfk(7br
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 LOGIN_URL='login-streama_tv'
 
@@ -127,6 +127,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 MEDIA_ROOT= BASE_DIR / 'media'
+MEDIA_URL = '/media/'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
