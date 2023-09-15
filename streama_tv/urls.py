@@ -1,7 +1,7 @@
 from django import views
 from django.urls import path
 from .views import (FilmListView, FilmView, home, add_to_watchlist, get_user_watchlist, SerieListView,
-                    get_series_episodes,UserBackofficeView,AdminBackofficeView)
+                    get_series_episodes,UserBackofficeView,AdminBackofficeView,SerieView)
 
 urlpatterns = [
     path(" ",home,name="home"),
@@ -13,6 +13,6 @@ urlpatterns = [
     path("films/<int:pk>/", FilmView.as_view(), name='film-detail'),
     path("watchlist/<int:user>",get_user_watchlist,name="watchlist"),
     path("watchlist/",add_to_watchlist,name="add_to_watchlist"),
-    path("series/<int:serie_id>/",get_series_episodes,name="serie_epiosdes")
-
+    path("series/<int:pk>/",SerieView.as_view(),name="serie-detail")
+    
 ]

@@ -16,21 +16,22 @@
                             </div>
                             <div class="navbar-wrap main-menu d-none d-lg-flex">
                                 <ul class="navigation">
-                                    <li class="active menu-item-has-children"><a href="#">Accueil</a>
-                                        
+                                    <li class="{% if request.path == " " %}active{% endif %} menu-item-has-children">
+                                        <a href="{% url "home" %}">Accueil</a>
                                     </li>
-                                    <li class="menu-item-has-children"><a href="{% url 'film-list' %}">Films</a>
+                                    <li class="{% if request.path == "/films/" %}active{% endif %} menu-item-has-children">
+                                        <a href="{% url 'film-list' %}">Films</a>
                                     </li>
-                                    <li><a href="{% url 'serie-list' %}">Series</a></li>
-                                    <li><a href="contact.html">contacts</a></li>
+                                    <li class="{% if request.path == "/series/" %} active{% endif %} menu-item-has-children"><a href="{% url 'serie-list' %}">Series</a></li>
+                                    <li class="{% if request.path == "/contacts/" %} active{% endif %} menu-item-has-children"><a href="contact.html">contacts</a></li>
                                 </ul>
                             </div>
                             <div class="header-action d-none d-md-block">
                                 <ul>
                                     {% if request.user.is_authenticated %}
-                                    <li class="header-btn"><a href="#" class="btn">Se déconnecter</a></li>
+                                    <li class="header-btn"><a href="{% url "logout" %}" class="btn">Se déconnecter</a></li>
                                     {% else %}
-                                    <li class="header-btn"><a href="#" class="btn">Se connecter</a></li>
+                                    <li class="header-btn"><a href="{% url 'login-streama_tv'%}" class="btn">Se connecter</a></li>
                                     {% endif %}
                                 </ul>
                             </div>

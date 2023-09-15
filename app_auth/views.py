@@ -36,7 +36,8 @@ def register(request):
         if form.is_valid():
             username = form.cleaned_data['username']
             pwd = form.cleaned_data['pwd']
-            user = User.objects.create_user(username=username, password=pwd)
+            email = form.cleaned_data['email']
+            user = User.objects.create_user(username=username,email=email, password=pwd)
             if user is not None:
                 return redirect("abonner")  # redirection vers la page d'abonnement
             else:

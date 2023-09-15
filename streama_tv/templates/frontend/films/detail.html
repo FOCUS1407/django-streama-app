@@ -13,7 +13,7 @@
                 <div class="col-xl-3 col-lg-4">
                     <div class="movie-details-img">
                         <img src="{% static 'img/poster/movie_details_img.jpg' %}" alt="">
-                        <a href="https://www.youtube.com/watch?v=R2gbPxeNk2E" class="popup-video"><img src="{% static 'img/images/play_icon.png' %}" alt=""></a>
+                        <a href="{{object.file.url}}" class="popup-video"><img src="{% static 'img/images/play_icon.png' %}" alt=""></a>
                     </div>
                 </div>
                 <div class="col-xl-6 col-lg-8">
@@ -41,7 +41,7 @@
                         <div class="movie-details-prime">
                             <ul>
                                 </li>
-                                <li class="watch"><a href="https://www.youtube.com/watch?v=R2gbPxeNk2E" class="btn popup-video"><i class="fas fa-play"></i> Regarder maintenant</a></li>
+                                <li class="watch"><a href="{{object.file.url}}" class="btn popup-video"><i class="fas fa-play"></i> Regarder maintenant</a></li>
                             </ul>
                         </div>
                     </div>

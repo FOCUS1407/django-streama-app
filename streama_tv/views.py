@@ -133,8 +133,14 @@ class FilmView(DetailView):
 
 
 class SerieListView(ListView):
+    paginate_by = 4
     model = Serie
+    queryset = Serie.objects.all()
     template_name = "frontend/series/list.html"
+    
+class SerieView(DetailView):
+    model = Serie
+    template_name = "frontend/series/detail.html"
 
 #class SerieListView(DetailView):
  #   paginae_by = 4
