@@ -113,8 +113,8 @@ class CheckUserSubMixin(UserPassesTestMixin):
 
 def home(request):
     return render(request, context={
-        'film_list': Film.objects.all().prefetch_related(),
-        'serie_list': Serie.objects.all().prefetch_related(),
+        'film_list': Film.objects.all(),
+        'serie_list': Serie.objects.all(),
         'bg_video':BackgroundVideo.objects.all().last()
     }, template_name="frontend/index.html")
 

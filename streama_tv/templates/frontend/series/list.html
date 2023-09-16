@@ -7,18 +7,13 @@
      <main>
 
         <!-- breadcrumb-area -->
-        <section class="breadcrumb-area breadcrumb-bg" data-background="{% static 'img/bg/breadcrumb_bg.jpg' %}">
+        <section class="breadcrumb-area breadcrumb-bg" data-background="{% static 'img/01jpg.jpg' %}">
             <div class="container">
                 <div class="row">
                     <div class="col-12">
                         <div class="breadcrumb-content">
                             <h2 class="title">Nos <span>Séries</span></h2>
-                            <nav aria-label="breadcrumb">
-                                <ol class="breadcrumb">
-                                    <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
-                                    <li class="breadcrumb-item active" aria-current="page">Séries</li>
-                                </ol>
-                            </nav>
+                            
                         </div>
                     </div>
                 </div>
@@ -64,7 +59,7 @@
                             </div>
                             <div class="movie-content">
                                 <div class="top">
-                                    <h5 class="title"><a href="movie-details.html">Women's Day</a></h5>
+                                    <h5 class="title"><a href="movie-details.html">{{item.title}}</a></h5>
                                     <span class="date">2021</span>
                                 </div>
                                 <div class="bottom">
