@@ -7,13 +7,14 @@
 <main>
 
     <!-- movie-details-area -->
-    <section class="movie-details-area" data-background="{% static 'img/bg/movie_details_bg.jpg' %}">
+    <section class="movie-details-area" data-background="{{object.image.url}}">
         <div class="container">
             <div class="row align-items-center position-relative">
                 <div class="col-xl-3 col-lg-4">
                     <div class="movie-details-img">
-                        <img src="{% static 'img/poster/movie_details_img.jpg' %}" alt="">
-                        <a href="{{object.file.url}}" class="popup-video"><img src="{% static 'img/images/play_icon.png' %}" alt=""></a>
+                        <img src="{{object.image.url}}" alt="" width="350" height="400">
+                        <a href="{{object.file.url}}" class="popup-video">
+                            <img src="{% static 'img/images/play_icon.png' %}" alt=""></a>
                     </div>
                 </div>
                 <div class="col-xl-6 col-lg-8">
@@ -54,71 +55,7 @@
     <!-- episode-area -->
     <section class="episode-area episode-bg" data-background="{% static 'img/bg/episode_bg.jpg' %}">
         <div class="container">
-            <div class="row">
-                <div class="col-lg-8">
-                    <div class="movie-episode-wrap">
-                        <div class="episode-top-wrap">
-                            <div class="section-title">
-                                <span class="sub-title">Films en Streaming</span>
-                                <h2 class="title">Nouvel Episode</h2>
-                            </div>
-                            <div class="total-views-count">
-                                <p>2.7 million <i class="far fa-eye"></i></p>
-                            </div>
-                        </div>
-                        <div class="episode-watch-wrap">
-                            <div class="accordion" id="accordionExample">
-                                <div class="card">
-                                    <div class="card-header" id="headingOne">
-                                        <button class="btn-block text-left" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                                            <span class="season">Season 2</span>
-                                            <span class="video-count">5 Full Episodes</span>
-                                        </button>
-                                    </div>
-                                    <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordionExample">
-                                        <div class="card-body">
-                                            <ul>
-                                                <li><a href="https://www.youtube.com/watch?v=R2gbPxeNk2E" class="popup-video"><i class="fas fa-play"></i> Episode 1 - The World Is Purple</a> <span class="duration"><i class="far fa-clock"></i> 28 Min</span></li>
-                                                <li><a href="https://www.youtube.com/watch?v=R2gbPxeNk2E" class="popup-video"><i class="fas fa-play"></i> Episode 2 - Meaner Than Evil</a> <span class="duration"><i class="far fa-clock"></i> 28 Min</span></li>
-                                                <li><a href="https://www.youtube.com/watch?v=R2gbPxeNk2E" class="popup-video"><i class="fas fa-play"></i> Episode 3 - I Killed a Man Today</a> <span class="duration"><i class="far fa-clock"></i> 28 Min</span></li>
-                                                <li><a href="https://www.youtube.com/watch?v=R2gbPxeNk2E" class="popup-video"><i class="fas fa-play"></i> Episode 4 - Cowboys and Dreamers</a> <span class="duration"><i class="far fa-clock"></i> 28 Min</span></li>
-                                                <li><a href="https://www.youtube.com/watch?v=R2gbPxeNk2E" class="popup-video"><i class="fas fa-play"></i> Episode 5 - Freight Trains and Monsters</a> <span class="duration"><i class="far fa-clock"></i> 28 Min</span></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="card">
-                                    <div class="card-header" id="headingTwo">
-                                        <button class="btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                                            <span class="season">Season 1</span>
-                                            <span class="video-count">5 Full Episodes</span>
-                                        </button>
-                                    </div>
-                                    <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionExample">
-                                        <div class="card-body">
-                                            <ul>
-                                                <li><a href="https://www.youtube.com/watch?v=R2gbPxeNk2E" class="popup-video"><i class="fas fa-play"></i> Episode 1 - The World Is Purple</a> <span class="duration"><i class="far fa-clock"></i> 28 Min</span>
-                                                </li>
-                                                <li><a href="https://www.youtube.com/watch?v=R2gbPxeNk2E" class="popup-video"><i class="fas fa-play"></i> Episode 2 - Meaner Than Evil</a> <span class="duration"><i class="far fa-clock"></i> 28 Min</span></li>
-                                                <li><a href="https://www.youtube.com/watch?v=R2gbPxeNk2E" class="popup-video"><i class="fas fa-play"></i> Episode 3 - I Killed a Man Today</a> <span class="duration"><i class="far fa-clock"></i> 28 Min</span>
-                                                </li>
-                                                <li><a href="https://www.youtube.com/watch?v=R2gbPxeNk2E" class="popup-video"><i class="fas fa-play"></i> Episode 4 - Cowboys and Dreamers</a> <span class="duration"><i class="far fa-clock"></i> 28 Min</span>
-                                                </li>
-                                                <li><a href="https://www.youtube.com/watch?v=R2gbPxeNk2E" class="popup-video"><i class="fas fa-play"></i> Episode 5 - Freight Trains and Monsters</a> <span class="duration"><i class="far fa-clock"></i> 28 Min</span></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="episode-img">
-                        <img src="{% static 'img/images/episode_img.jpg' %}" alt="">
-                    </div>
-                </div>
-            </div>
+           
             <div class="row">
                 <div class="col-12">
                     <div class="movie-history-wrap">
