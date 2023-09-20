@@ -11,35 +11,36 @@
             </div>
             
         </div>
-        <div class="tab-content" id="myTabContent">
-            <div class="tab-pane fade show " id="tvShow" role="tabpanel" aria-labelledby="tvShow-tab">
-                <div class="ucm-active owl-carousel">
-                    
-                    
-                    <div class="movie-item mb-50">
-                        <div class="movie-poster">
-                            <a href="movie-details.html"><img src="{{item.image.url}}" alt=""></a>
+        <div class="row" >
+            {% for item in film_list  %}
+
+            <div class="col-xl-3 col-lg-4 col-sm-6 grid-item grid-sizer cat-two">
+                <div class="movie-item movie-item-three mb-50">
+                    <div class="movie-poster">
+                        <img src="{{item.image.url}}" alt="" width="300" height="400">
+                        <ul class="overlay-btn">
+                            <li><a href="{% url 'film-detail' item.slug %}" class="btn">Details</a></li>
+                        </ul>
+                    </div>
+                    <div class="movie-content">
+                        <div class="top">
+                            <h5 class="title"><a href="movie-details.html">{{item.title}}</a></h5>
+                            <span class="date">{{item.created_at}}</span>
                         </div>
-                        <div class="movie-content">
-                            <div class="top">
-                                <h5 class="title"><a href="movie-details.html">{{item.title}}</a></h5>
-                                <span class="date">2023</span>
-                            </div>
-                            <div class="bottom">
-                                <ul>
-                                    <li><span class="quality">hd</span></li>
-                                    <li>
-                                        <span class="duration"><i class="far fa-clock"></i> 128 min</span>
-                                        <span class="rating"><i class="fas fa-thumbs-up"></i> 3.5</span>
-                                    </li>
-                                </ul>
-                            </div>
+                        <div class="bottom">
+                            <ul>
+                                <li><span class="quality">hd</span></li>
+                                <li>
+                                    <span class="duration"><i class="far fa-clock"></i> 128 min</span>
+                                    <span class="rating"><i class="fas fa-thumbs-up"></i> 3.5</span>
+                                </li>
+                            </ul>
                         </div>
                     </div>
-                    
-                    
                 </div>
             </div>
+            
+            {% endfor %}
            
         </div>
     </div>

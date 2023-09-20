@@ -31,15 +31,17 @@ class DateUtil(models.Model):
 
     class Meta:
         abstract = True
-
+        
+        
+def rand_slug():
+    return ''.join(random.choice(string.ascii_letters + string.digits) for _ in range(6))
 
 class Description(models.Model):
     image = models.ImageField(null=True, verbose_name="Image")
     title = models.CharField(max_length=255, null=False, verbose_name="Titre")
     desc = models.TextField(verbose_name="Description")
     category = models.ForeignKey('MediaCategory', on_delete=models.SET_NULL, null=True)
-    attachments = models.ForeignKey(to="MediaAttachment", on_delete=models.SET_NULL, null=True, blank=False)
-
+    attachments = models.ForeignKey(to="MediaAttachment", on_delete=models.SET_NULL, null=True, blank=False,)
     class Meta:
         abstract = True
 
