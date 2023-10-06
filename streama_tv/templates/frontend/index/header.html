@@ -11,7 +11,7 @@
                         <nav class="menu-nav show">
                             <div class="logo">
                                 <a href="index.html">
-                                    <img src="{% static 'img/logo/logo.png' %}" alt="Logo">
+                                  <h2>  <img src="{% static 'img/logo/favicon.png' %}" alt="Logo"> streama_tv <h2/>
                                 </a>
                             </div>
                             <div class="navbar-wrap main-menu d-none d-lg-flex">
@@ -23,7 +23,7 @@
                                         <a href="{% url 'film-list' %}">Films</a>
                                     </li>
                                     <li class="{% if request.path == "/series/" %} active{% endif %} menu-item-has-children"><a href="{% url 'serie-list' %}">Series</a></li>
-                                    <li class="{% if request.path == "/contacts/" %} active{% endif %} menu-item-has-children"><a href="contact.html">contacts</a></li>
+                                   
                                 </ul>
                             </div>
                             <div class="header-action d-none d-md-block">
