@@ -9,7 +9,9 @@ from django.utils.datetime_safe import datetime
 from django.views.generic import TemplateView
 from django.views.generic.detail import DetailView
 from django.views.generic.list import ListView
-
+from django.shortcuts import render, redirect
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib import messages
 from .models import (CancelledSubscription, Serie, Film, FilmWatchList, SerieWatchList, WatchList, Subscription, BackgroundVideo, )
 
 
@@ -152,3 +154,25 @@ def get_series_episodes(request,serie_id):
     if request.method == "GET":
         print(request.content_params.get("name"))
         return HttpResponse('Hola')
+
+# Dans votre fichier views.py de l'application concernée
+
+def register_view(request):
+    if request.method == 'POST':
+        # Crée une instance de formulaire avec les données POST
+        form = UserCreationForm(request.POST)
+        
+        # is_valid() vérifie toutes les règles : mots de passe qui correspondent,
+        # nom d'utilisateur non existant, etc.
+        if form.is_valid():
+            form.save()  # Crée et sauvegarde le nouvel utilisateur
+            username = form.cleaned_data.get('username')
+            messages.success(request, f"Votre compte '{username}' a été créé ! Vous pouvez maintenant vous connecter.")
+            return redirect('login') # Redirigez vers la page de connexion
+    else:
+        # Si la requête est GET, on affiche un formulaire vide
+        form = UserCreationForm()
+        
+    # Si le formulaire n'est pas valide (ex: username déjà pris),
+    # la page est ré-affichée avec le formulaire contenant les erreurs.
+    return render(request, 'registration/register.html', {'form': form})
