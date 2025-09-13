@@ -11,7 +11,7 @@ urlpatterns = [
     path("films/", FilmListView.as_view(), name='film-list'),
     path('series/',SerieListView.as_view(),name='serie-list'),
     path("films/<int:pk>/", FilmView.as_view(), name='film-detail'),
-    path("watchlist/<int:user>",get_user_watchlist,name="watchlist"),
+    path("watchlist/<int:user>/",get_user_watchlist,name="watchlist"),
     path("watchlist/",add_to_watchlist,name="add_to_watchlist"),
     path("series/<int:pk>/",SerieView.as_view(),name="serie-detail")
     

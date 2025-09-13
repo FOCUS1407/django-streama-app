@@ -6,7 +6,7 @@ from .models import (
     Episode,
     MediaCategory,
     SubscriptionType, Subscription,
-    MediaAttachment, BackgroundVideo, SerieWatchList, WatchList, FilmWatchList
+    MediaAttachment, BackgroundVideo, WatchList
 )
 
 admin.site.site_header = 'STREAMA'
@@ -22,8 +22,6 @@ admin.site.site_title = 'Administration streaming'
 
 admin.site.register(MediaAttachment)
 admin.site.register(BackgroundVideo)
-admin.site.register(FilmWatchList)
-admin.site.register(SerieWatchList)
 admin.site.register(WatchList)
 
 
@@ -64,4 +62,3 @@ class SubscritptionTypeInlineAdmin(admin.ModelAdmin):
 @admin.register(Subscription)
 class SubscriptionAdmin(admin.ModelAdmin):
     list_display = ("user", "sub_type","end_date")
-

@@ -3,8 +3,8 @@ import json
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.core.handlers.wsgi import WSGIRequest
-from django.http import JsonResponse, Http404, HttpResponse, HttpRequest
-from django.shortcuts import render
+from django.http import JsonResponse, HttpResponse, HttpRequest
+from django.shortcuts import render, get_object_or_404
 from django.utils.datetime_safe import datetime
 from django.views.generic import TemplateView
 from django.views.generic.detail import DetailView
@@ -12,7 +12,7 @@ from django.views.generic.list import ListView
 from django.shortcuts import render, redirect
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib import messages
-from .models import (CancelledSubscription, Serie, Film, FilmWatchList, SerieWatchList, WatchList, Subscription, BackgroundVideo, )
+from .models import (CancelledSubscription, Serie, Film, WatchList, Subscription, BackgroundVideo, )
 
 
 def check_user_sub_active(user):
@@ -34,23 +34,24 @@ class AdminBackofficeView(TemplateView):
     template_name="admin_backoffice/index.html"
   
 @login_required
-def add_to_watchlist(request,user,film=None,serie=None):
-    """ Add serie and  to watch list. """
+def add_to_watchlist(request):
+    """ Add a film or serie to the user's watchlist. """
     if request.method == "POST":
         user = request.user
-        film = request.POST.get("film") or  None
-        serie = request.POST.get("serie") or None
-        if user is not None:
-            # add film to watch list
-            if film is not None:
-                add_to = FilmWatchList(user=user, film=film, )
-                add_to.save()
-                add_to.watchlist_set.add(add_to).save()
-            # add serie to watchlist
-            if serie is not None:
-                add_to_serie = SerieWatchList(user=user, serie=serie)
-                add_to_serie.save()
-                add_to_serie.watchlist_set.add(add_to_serie).save()
+        film_id = request.POST.get("film_id")
+        serie_id = request.POST.get("serie_id")
+
+        watchlist, created = WatchList.objects.get_or_create(user=user)
+
+        if film_id:
+            film = get_object_or_404(Film, pk=film_id)
+            watchlist.films.add(film)
+        elif serie_id:
+            serie = get_object_or_404(Serie, pk=serie_id)
+            watchlist.series.add(serie)
+        
+        return JsonResponse({'status': 'ok', 'message': 'Item added to watchlist.'})
+    return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=405)
 
 @login_required
 def get_user_watchlist(request,user):

@@ -8,7 +8,7 @@
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-		<link rel="shortcut icon" type="image/x-icon" href="img/favicon.png">
+		<link rel="shortcut icon" type="image/x-icon" href="{% static 'img/favicon.png' %}">
         <!-- Place favicon.ico in the root directory -->
         
 		<!-- CSS here -->
@@ -32,7 +32,7 @@
         <div id="preloader">
             <div id="loading-center">
                 <div id="loading-center-absolute">
-                    <img src="img/preloader.svg" alt="">
+                    <img src="{% static 'img/preloader.svg' %}" alt="">
                 </div>
             </div>
         </div>
@@ -51,21 +51,85 @@
         </button>
         <!-- Scroll-top-end-->
 
-		<!-- JS here -->
-    <script src=" {% static 'js/vendor/jquery-3.6.0.min.js' %}"></script>
-    <script src=" {% static 'js/popper.min.js' %}"></script>
-    <script src=" {% static 'js/bootstrap.min.js' %}"></script>
-    <script src=" {% static 'js/isotope.pkgd.min.js' %}"></script>
-    <script src=" {% static 'js/imagesloaded.pkgd.min.js' %}"></script>
-    <script src=" {% static 'js/jquery.magnific-popup.min.js' %}"></script>
-    <script src=" {% static 'js/owl.carousel.min.js' %}"></script>
-    <script src=" {% static 'js/jquery.odometer.min.js' %}"></script>
-    <script src=" {% static 'js/jquery.appear.js' %}"></script>
-    <script src=" {% static 'js/slick.min.js' %}"></script>
-    <script src=" {% static 'js/ajax-form.js' %}"></script>
-    <script src=" {% static 'js/wow.min.js' %}"></script>
-    <script src=" {% static 'js/aos.js' %}"></script>
-    <script src=" {% static 'js/plugins.js' %}"></script>
-    <script src=" {% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/vendor/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'js/popper.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/isotope.pkgd.min.js' %}"></script>
+    <script src="{% static 'js/imagesloaded.pkgd.min.js' %}"></script>
+    <script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
+    <script src="{% static 'js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/jquery.odometer.min.js' %}"></script>
+    <script src="{% static 'js/jquery.appear.js' %}"></script>
+    <script src="{% static 'js/slick.min.js' %}"></script>
+    <script src="{% static 'js/ajax-form.js' %}"></script>
+    <script src="{% static 'js/wow.min.js' %}"></script>
+    <script src="{% static 'js/aos.js' %}"></script>
+    <script src="{% static 'js/plugins.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Fonction pour récupérer le jeton CSRF depuis les cookies
+            function getCookie(name) {
+                let cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    const cookies = document.cookie.split(';');
+                    for (let i = 0; i < cookies.length; i++) {
+                        const cookie = cookies[i].trim();
+                        // Est-ce que ce cookie commence par le nom que nous voulons ?
+                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+            const csrftoken = getCookie('csrftoken');
+
+            // Écouteur d'événement sur le clic du bouton
+            $('.add-to-watchlist-btn').on('click', function(e) {
+                e.preventDefault(); // Empêche le comportement par défaut du bouton
+
+                const button = $(this);
+                const filmId = button.data('film-id');
+                const serieId = button.data('serie-id');
+                
+                let postData = {
+                    'csrfmiddlewaretoken': csrftoken
+                };
+
+                if (filmId) {
+                    postData.film_id = filmId;
+                } else if (serieId) {
+                    postData.serie_id = serieId;
+                } else {
+                    console.error("Aucun ID de film ou de série trouvé.");
+                    return;
+                }
+
+                // Requête AJAX
+                $.ajax({
+                    type: 'POST',
+                    url: "{% url 'add_to_watchlist' %}", // L'URL de votre vue
+                    data: postData,
+                    success: function(response) {
+                        if (response.status === 'ok') {
+                            alert('Ajouté à votre liste avec succès !');
+                            // Optionnel : changer l'apparence du bouton
+                            button.text('Ajouté').prop('disabled', true);
+                        } else {
+                            alert("Une erreur s'est produite : " + response.message);
+                        }
+                    },
+                    error: function(xhr, errmsg, err) {
+                        console.log(xhr.status + ": " + xhr.responseText); // Affiche plus de détails dans la console
+                        alert("Une erreur est survenue lors de l'ajout à votre liste.");
+                    }
+                });
+            });
+        });
+    </script>
+
     </body>
 </html>

@@ -154,35 +154,16 @@ class MediaCategory(DateUtil):
 class WatchList(DateUtil):
     """ User watchlist."""
     user = models.ForeignKey(to=settings.AUTH_USER_MODEL,
-                             on_delete=models.CASCADE)
-    films = models.ForeignKey(to="FilmWatchList",
-                              on_delete=models.CASCADE,
-                              related_name="films_list",
-                              null=True,
-                              blank=True)
-    series = models.ForeignKey(to="SerieWatchList",
-                               on_delete=models.CASCADE,
-                               related_name="serie_list",
-                               null=True,
-                               blank=True
-                               )
-    pass
-
-
-class FilmWatchList(DateUtil):
-    """ Film watch list."""
-    user = models.ForeignKey(to=settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    items = models.ForeignKey(to=Film, on_delete=models.CASCADE)
-
-
-class SerieWatchList(DateUtil):
-    """ Series watch list."""
-    user = models.ForeignKey(to=settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    items = models.ForeignKey(to=Serie, on_delete=models.CASCADE)
+                             on_delete=models.CASCADE, unique=True)
+    films = models.ManyToManyField(to=Film, blank=True)
+    series = models.ManyToManyField(to=Serie, blank=True)
 
     class Meta:
         verbose_name = "Watchlist"
         verbose_name_plural = "Watchlists"
+
+    def __str__(self):
+        return f"Watchlist for {self.user.username}"
 
 
 class BackgroundVideo(DateUtil):
